@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Skin Care Guide</title>
+
+<style>
+:root{
+  --main:#ff8fab;
+  --bg:#fff0f6;
+  --card:#ffffffcc;
+  --text:#2b2b2b;
+  --muted:#8a8a8a;
+  --radius:22px;
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  font-family:Segoe UI, Arial, sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  display:flex;
+  overflow-x:hidden;
+}
+
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  background:
+    radial-gradient(circle at 10% 20%, #ffd6e8 0%, transparent 35%),
+    radial-gradient(circle at 90% 80%, #e0e7ff 0%, transparent 40%);
+  z-index:-1;
+}
+
+/* меню */
+aside{
+  width:260px;
+  background:#fff;
+  padding:30px;
+  box-shadow:2px 0 20px rgba(0,0,0,.05);
+}
+
+aside h2{
+  color:var(--main);
+  letter-spacing:2px;
+}
+
+aside button{
+  width:100%;
+  margin-bottom:14px;
+  background:none;
+  border:2px solid var(--main);
+  color:var(--main);
+  padding:14px;
+  border-radius:30px;
+  cursor:pointer;
+  font-weight:600;
+  text-align:left;
+  transition:.3s;
+}
+
+aside button:hover{
+  background:#fff5fa;
+  transform:translateX(6px);
+}
+
+aside button.active{
+  background:var(--main);
+  color:#fff;
+  animation:menuActive 0.3s ease;
+}
+
+@keyframes menuActive{
+  0%{transform:scale(1);}
+  50%{transform:scale(1.05);}
+  100%{transform:scale(1);}
+}
+
+/* контент */
+main{flex:1;padding:40px}
+
+.section{display:none}
+.section.active{
+  display:block;
+  animation:fade .6s ease;
+}
+
+@keyframes fade{
+  from{opacity:0;transform:translateY(20px)}
+  to{opacity:1;transform:none}
+}
+
+/* карточки */
+.card{
+  background:var(--card);
+  backdrop-filter:blur(12px);
+  border-radius:var(--radius);
+  padding:35px;
+  margin-bottom:30px;
+  box-shadow:0 15px 40px rgba(0,0,0,.08);
+  animation:cardIn .7s ease;
+}
+
+@keyframes cardIn{
+  from{opacity:0;transform:scale(.97)}
+  to{opacity:1;transform:none}
+}
+
+/* заголовки */
+h1,h2{letter-spacing:1.5px}
+
+h2{
+  position:relative;
+  padding-bottom:12px;
+}
+
+h2::after{
+  content:"";
+  width:50px;
+  height:4px;
+  background:var(--main);
+  position:absolute;
+  left:0;
+  bottom:0;
+  border-radius:10px;
+}
+
+/* about */
+.hero{
+  background:linear-gradient(135deg,#ff8fab,#ffc6d9);
+  color:#fff;
+}
+
+.about-image{
+  width:100%;
+  max-width:420px;
+  margin-top:25px;
+  border-radius:26px;
+  box-shadow:0 20px 45px rgba(0,0,0,.35);
+}
+
+/* шпаргалка */
+.cheat-block{
+  border-top:1px dashed #ddd;
+  padding-top:20px;
+  margin-top:20px;
+}
+
+/* тест */
+.answer{
+  padding:14px 20px;
+  border:2px solid #eee;
+  border-radius:25px;
+  cursor:pointer;
+  margin-bottom:12px;
+  transition:.3s;
+}
+
+.answer:hover{
+  background:#fff5fa;
+  transform:scale(1.05) translateY(-3px);
+  box-shadow:0 8px 20px rgba(0,0,0,.12);
+}
+
+.answer input{display:none}
+.answer.active{border-color:var(--main);background:#ffe0ec}
+
+.btn{
+  background:var(--main);
+  color:#fff;
+  border:none;
+  padding:15px;
+  width:100%;
+  border-radius:30px;
+  font-size:16px;
+  cursor:pointer;
+}
+
+/* бренды */
+.brand{
+  padding:18px 22px;
+  border:2px solid #eee;
+  border-radius:22px;
+  margin-bottom:15px;
+  cursor:pointer;
+  font-weight:600;
+  transition:.3s;
+}
+
+.brand:hover{background:#fff5fa;transform:scale(1.02)}
+
+.brand-products{
+  display:none;
+  margin-top:15px;
+  opacity:0;
+  transform:translateY(-10px);
+  transition:all .4s ease;
+}
+
+.brand.active .brand-products{
+  display:block;
+  opacity:1;
+  transform:translateY(0);
+}
+
+.product{
+  background:#fff;
+  padding:14px;
+  border-radius:14px;
+  margin-bottom:10px;
+  border-left:4px solid var(--main);
+  opacity:0;
+  transform:translateX(-15px);
+  transition:all .4s ease;
+}
+
+.brand.active .product{
+  opacity:1;
+  transform:translateX(0);
+}
+
+.product-name{color:#f5c400;font-weight:700}
+
+/* массаж */
+.massage-step{margin-bottom:15px}
+
+/* footer */
+footer{text-align:center;color:#999;margin-top:40px}
+</style>
+</head>
+
+<body>
+
+<aside>
+  <h2>Skin Care</h2>
+  <button class="active" onclick="openSection('about',this)">🌸 О сайте</button>
+  <button onclick="openSection('cheat',this)">👀 Шпаргалка</button>
+  <button onclick="openSection('test',this)">🧴 Тест</button>
+  <button onclick="openSection('massage',this)">💆‍♀️ Массаж лица</button>
+  <button onclick="openSection('brands',this)">🌿 Топ бренды</button>
+</aside>
+
+<main>
+
+<!-- ABOUT -->
+<div id="about" class="section active">
+  <div class="card hero">
+    <h1>Skin Care Guide</h1>
+    <p>Beauty-проект по уходу за кожей лица. Помогает определить тип кожи, подобрать базовый уход и ознакомиться с профессиональными брендами.</p>
+    <p>“Beautiful skin starts with proper care”</p>
+    <img src="images/skin.jpg" class="about-image">
+  </div>
+</div>
+
+<!-- CHEAT -->
+<div id="cheat" class="section">
+  <div class="card">
+    <h2>Шпаргалка ухода</h2>
+    <div class="cheat-block"><b>УТРО:</b> Очищение → Тоник → Сыворотка → Крем → SPF</div>
+    <div class="cheat-block"><b>ВЕЧЕР:</b> Гидрофильное масло → Пенка → Сыворотка → Крем</div>
+    <div class="cheat-block"><b>1–2 РАЗА В НЕДЕЛЮ:</b> Маски · Пилинг · Кислоты</div>
+  </div>
+</div>
+
+<!-- TEST -->
+<div id="test" class="section">
+  <div class="card">
+    <h2>Тест: определение типа кожи</h2>
+
+    <p>Есть ли ощущение стянутости?</p>
+    <div class="answer"><input type="radio" name="q1" value="dry">Да</div>
+    <div class="answer"><input type="radio" name="q1" value="no">Нет</div>
+
+    <p>Появляется ли жирный блеск?</p>
+    <div class="answer"><input type="radio" name="q2" value="oily">Да</div>
+    <div class="answer"><input type="radio" name="q2" value="no">Нет</div>
+
+    <p>Есть ли покраснение?</p>
+    <div class="answer"><input type="radio" name="q3" value="sensitive">Да</div>
+    <div class="answer"><input type="radio" name="q3" value="no">Нет</div>
+
+    <p>Есть ли высыпания?</p>
+    <div class="answer"><input type="radio" name="q4" value="problem">Да</div>
+    <div class="answer"><input type="radio" name="q4" value="no">Нет</div>
+
+    <button class="btn" onclick="showTestResult()">Показать результат</button>
+  </div>
+
+  <div id="testResult" class="card" style="display:none"></div>
+</div>
+
+<!-- MASSAGE -->
+<div id="massage" class="section">
+  <div class="card">
+    <h2>Массаж лица</h2>
+    <div class="massage-step">
+      Косметологическая процедура и самомассаж для улучшения кровообращения,
+      лимфотока, повышения упругости кожи и снятия отечности.
+    </div>
+  </div>
+</div>
+
+<!-- BRANDS -->
+<div id="brands" class="section">
+  <div class="card">
+    <h2>Топ 3 бренда</h2>
+
+    <div class="brand" onclick="toggleBrand(this)">
+      Dr. Ceuracle
+      <div class="brand-products">
+        <div class="product"><span class="product-name">Pro Balance Creamy Cleansing Foam</span></div>
+        <div class="product"><span class="product-name">Propolis 33 Ampoule</span></div>
+        <div class="product"><span class="product-name">Cica Regen 70 Cream</span></div>
+        <div class="product"><span class="product-name">Tea Tree Toner</span></div>
+        <div class="product"><span class="product-name">Royal Vita Mask</span></div>
+        <div class="product"><span class="product-name">Hyal Toner</span></div>
+        <div class="product"><span class="product-name">Kombucha Cream</span></div>
+      </div>
+    </div>
+
+    <div class="brand" onclick="toggleBrand(this)">
+      Celimax
+      <div class="brand-products">
+        <div class="product"><span class="product-name">Dual Barrier Cream</span></div>
+        <div class="product"><span class="product-name">Noni Ampoule</span></div>
+        <div class="product"><span class="product-name">Oil Control Light Sunscreen</span></div>
+        <div class="product"><span class="product-name">Green Tea Mask</span></div>
+        <div class="product"><span class="product-name">Berry Gel</span></div>
+        <div class="product"><span class="product-name">Calming Toner</span></div>
+        <div class="product"><span class="product-name">Hyaluronic Serum</span></div>
+      </div>
+    </div>
+
+    <div class="brand" onclick="toggleBrand(this)">
+      ANUA
+      <div class="brand-products">
+        <div class="product"><span class="product-name">Heartleaf 77% Toner</span></div>
+        <div class="product"><span class="product-name">Heartleaf Ampoule</span></div>
+        <div class="product"><span class="product-name">Daily Relief Sunscreen</span></div>
+        <div class="product"><span class="product-name">Peach Serum</span></div>
+        <div class="product"><span class="product-name">Birch Cream</span></div>
+        <div class="product"><span class="product-name">Toner Pads</span></div>
+        <div class="product"><span class="product-name">Soothing Gel</span></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<footer>© Skin Care Guide • Учебный проект</footer>
+
+</main>
+
+<script>
+function openSection(id, btn){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('aside button').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+document.querySelectorAll('.answer').forEach(answer=>{
+  answer.addEventListener('click',()=>{
+    const input = answer.querySelector('input');
+    document.querySelectorAll(`input[name="${input.name}"]`).forEach(i=>{
+      i.parentElement.classList.remove('active');
+    });
+    input.checked = true;
+    answer.classList.add('active');
+  });
+});
+
+function showTestResult(){
+  const q1=document.querySelector('input[name="q1"]:checked');
+  const q2=document.querySelector('input[name="q2"]:checked');
+  const q3=document.querySelector('input[name="q3"]:checked');
+  const q4=document.querySelector('input[name="q4"]:checked');
+
+  if(!q1||!q2||!q3||!q4){
+    alert("Ответьте на все вопросы");
+    return;
+  }
+
+  let type="Нормальная кожа";
+  let care="Поддерживающий уход + SPF";
+
+  if(q1.value==="dry"){type="Сухая кожа";care="Интенсивное увлажнение, кремы с церамидами";}
+  if(q2.value==="oily"){type="Жирная кожа";care="Лёгкие гели, ниацинамид";}
+  if(q3.value==="sensitive"){type="Чувствительная кожа";care="Cica, без кислот";}
+  if(q4.value==="problem"){type="Проблемная кожа";care="BHA, ретинол";}
+
+  const r=document.getElementById('testResult');
+  r.style.display="block";
+  r.innerHTML = `
+    <h3>💖 Результат</h3>
+    <p><b>${type}</b></p>
+    <p>${care}</p>
+  `;
+}
+
+function toggleBrand(el){
+  el.classList.toggle("active");
+}
+</script>
+
+</body>
+</html>
